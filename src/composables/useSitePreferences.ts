@@ -19,8 +19,18 @@ function applyLocale(nextLocale: Locale) {
   localStorage.setItem('lv-locale', nextLocale)
 }
 
+function changeLocale(nextLocale: Locale) {
+  if (locale.value === nextLocale) {
+    return
+  }
+
+  applyLocale(nextLocale)
+  window.location.reload()
+}
+
 function toggleTheme() {
   applyTheme(theme.value === 'dark' ? 'light' : 'dark')
+  window.location.reload()
 }
 
 function initializeSitePreferences() {
@@ -32,9 +42,8 @@ function initializeSitePreferences() {
 
   const savedTheme = localStorage.getItem('lv-theme')
   const savedLocale = localStorage.getItem('lv-locale')
-  const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
 
-  applyTheme(savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : systemPrefersDark ? 'dark' : 'light')
+  applyTheme(savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : 'dark')
   applyLocale(savedLocale === 'fr' || savedLocale === 'en' ? savedLocale : 'en')
 }
 
@@ -44,6 +53,7 @@ export function useSitePreferences() {
     locale,
     applyTheme,
     applyLocale,
+    changeLocale,
     toggleTheme,
     initializeSitePreferences,
   }

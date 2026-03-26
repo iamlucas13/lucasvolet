@@ -8,7 +8,7 @@ import { useSiteContent } from '@/composables/useSiteContent'
 import { useSitePreferences } from '@/composables/useSitePreferences'
 
 const { content } = useSiteContent()
-const { theme, locale, applyLocale, initializeSitePreferences, toggleTheme } = useSitePreferences()
+const { theme, locale, changeLocale, initializeSitePreferences, toggleTheme } = useSitePreferences()
 const currentYear = computed(() => new Date().getFullYear())
 const footerText = computed(() => content.value.footer.replace('{year}', String(currentYear.value)))
 
@@ -35,7 +35,7 @@ onMounted(() => {
         :content="content"
         :locale="locale"
         :theme="theme"
-        @change-locale="applyLocale"
+        @change-locale="changeLocale"
         @toggle-theme="toggleTheme"
       />
 
